@@ -155,12 +155,12 @@ function App() {
       return true
     })
     .sort((a, b) => {
-      if (sortBy === 'name') {
-        return a.name.localeCompare(b.name)
-      }
+  if (sortBy === 'name') {
+    return a.name.localeCompare(b.name)
+  }
 
-      return a[sortBy] - b[sortBy]
-    }) || []
+  return b[sortBy] - a[sortBy]
+})
 
   function getLevel(value) {
     if (value < 40) return 'low'
