@@ -18,6 +18,8 @@ body {
   margin: auto;
 }
 
+/* Header */
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -56,6 +58,8 @@ body {
   color: white;
 }
 
+/* City Summary */
+
 .summary {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -91,6 +95,8 @@ body {
   font-size: 22px;
 }
 
+/* District Grid */
+
 .district-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -101,17 +107,99 @@ body {
   background: #151f32;
   border: 1px solid #25334b;
   border-radius: 15px;
-  padding: 25px;
-  transition: 0.2s;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .district-card:hover {
   border-color: #38bdf8;
 }
 
-.district-card h2 {
-  margin-bottom: 22px;
+.district-card.expanded {
+  border-color: #38bdf8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.1);
+}
+
+.district-card.power-off {
+  background: #111827;
+  border-color: #7f1d1d;
+}
+
+.district-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 25px;
+  background: transparent;
+  border: none;
+  color: #f1f5f9;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.district-card-name {
   font-size: 21px;
+  font-weight: 700;
+  flex: 1;
+}
+
+.district-toggle:hover .district-card-name {
+  color: #38bdf8;
+}
+
+.power-badge {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 7px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.power-on {
+  background: #14532d;
+  color: #86efac;
+}
+
+.power-off-badge {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+
+.arrow {
+  color: #94a3b8;
+  font-size: 14px;
+  transition: transform 0.25s ease;
+}
+
+.arrow.rotated {
+  transform: rotate(180deg);
+}
+
+/* Expanded District Details */
+
+.district-details {
+  padding: 0 25px 25px;
+  border-top: 1px solid #334155;
+  animation: expandDetails 0.25s ease;
+}
+
+@keyframes expandDetails {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detail-metrics {
+  padding-top: 22px;
 }
 
 .metric {
@@ -154,80 +242,38 @@ body {
   background: #ef4444;
 }
 
-.power-off {
-  opacity: 0.55;
-  background: #080d18;
-  border-color: #7f1d1d;
-}
-
-.power-warning {
-  display: inline-block;
-  background: #7f1d1d;
-  color: #fca5a5;
-  font-size: 11px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  margin-bottom: 18px;
-}
-
 .event-warning {
   background: #713f12;
   color: #fde68a;
-  padding: 10px;
+  padding: 12px;
   border-radius: 7px;
-  margin-bottom: 18px;
+  margin: 18px 0;
   font-size: 13px;
 }
 
-.loading {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 22px;
-  color: #4ade80;
+.event-warning p {
+  margin-top: 7px;
 }
 
-@media (max-width: 800px) {
-  .summary {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .district-grid {
-    grid-template-columns: 1fr;
-  }
+.no-incident {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 18px 0;
 }
 
-@media (max-width: 500px) {
-  .app {
-    padding: 18px;
-  }
-
-  .header {
-    align-items: flex-start;
-    gap: 15px;
-    flex-direction: column;
-  }
-
-  .header h1 {
-    font-size: 23px;
-  }
-
-  .summary-card {
-    padding: 17px;
-  }
-
-  .summary-card h2 {
-    font-size: 23px;
-  }
+.detail-subtitle {
+  font-size: 15px;
+  color: #e2e8f0;
+  margin: 24px 0 14px;
 }
-/* District action buttons */
+
+/* District Actions */
 
 .district-actions {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 25px;
+  margin-top: 12px;
 }
 
 .district-actions button {
@@ -258,12 +304,103 @@ body {
   font-size: 13px;
 }
 
-/* Brief highlight after a successful action */
-
 .highlighted {
   border-color: #4ade80;
   box-shadow: 0 0 18px rgba(74, 222, 128, 0.25);
 }
+
+/* District Event History */
+
+.district-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.district-event-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  background: #0b1120;
+  border: 1px solid #25334b;
+  border-radius: 8px;
+}
+
+.district-event-item strong {
+  color: #38bdf8;
+  font-size: 12px;
+}
+
+.district-event-item p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.district-event-item span {
+  color: #94a3b8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.empty-events {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* District Filtering and Sorting */
+
+.district-controls {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-group label {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.control-group select {
+  background: #151f32;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  padding: 11px 14px;
+  border-radius: 8px;
+  min-width: 170px;
+  cursor: pointer;
+}
+
+.control-group select:focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Historical Analytics */
+
+.history-section {
+  margin-top: 45px;
+  padding: 25px;
+  background: #151f32;
+  border: 1px solid #25334b;
+  border-radius: 15px;
+}
+
+.chart-container {
+  width: 100%;
+  min-width: 0;
+  margin-top: 20px;
+}
+
 /* Live Event Log */
 
 .event-log {
@@ -272,11 +409,6 @@ body {
   border: 1px solid #25334b;
   border-radius: 15px;
   padding: 25px;
-}
-
-.empty-events {
-  color: #94a3b8;
-  font-size: 14px;
 }
 
 .event-list {
@@ -320,4 +452,82 @@ body {
   font-size: 12px;
   white-space: nowrap;
   text-align: right;
+}
+
+/* Loading */
+
+.loading {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  color: #4ade80;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 800px) {
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .district-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .app {
+    padding: 18px;
+  }
+
+  .header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .summary-card {
+    padding: 17px;
+  }
+
+  .summary-card h2 {
+    font-size: 23px;
+  }
+
+  .district-toggle {
+    padding: 20px 16px;
+  }
+
+  .district-card-name {
+    font-size: 17px;
+  }
+
+  .district-details {
+    padding: 0 16px 20px;
+  }
+
+  .district-actions button {
+    flex: 1 1 100%;
+  }
+
+  .event-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .event-item span {
+    text-align: left;
+  }
+
+  .district-event-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
